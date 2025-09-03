@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meu Site — Simples e Moderno</title>
+  <meta name="description" content="Landing page responsiva em HTML, CSS e JS." />
+  <meta property="og:title" content="Meu Site — Simples e Moderno" />
+  <meta property="og:description" content="Landing page responsiva em HTML, CSS e JS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Preview+do+Site" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23222'/%3E%3Ctext x='50' y='58' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3E⚡%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg: #0b0f1a;
+      --panel: #0f1424;
+      --card: #121a31;
+      --primary: #6ee7ff;
+      --accent: #8b5cf6;
+      --text: #e6eefc;
+      --muted: #94a3b8;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --gradient: radial-gradient(1200px 600px at 80% -20%, rgba(110,231,255,.15), transparent 60%),
+                  radial-gradient(800px 400px at -10% 30%, rgba(139,92,246,.15), transparent 60%),
+                  linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: var(--bg); line-height:1.6; 
+      background-image: var(--gradient);
+      background-attachment: fixed;
+    }
+    a{color:var(--primary); text-decoration:none}
+    a:hover{opacity:.9}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--panel), transparent 35%);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .nav .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .logo{width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:
+      conic-gradient(from 200deg, var(--primary), var(--accent), var(--primary)); box-shadow: var(--shadow)}
+    .nav a{font-weight:600; color:var(--text)}
+    .links{display:flex; gap:16px}
+
+    .hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; padding:64px 0 40px; align-items:center}
+    .hero h1{font-size: clamp(28px, 4vw, 44px); line-height:1.1; margin:0 0 10px}
+    .hero p{color:var(--muted); margin:0 0 22px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{border:0; padding:12px 18px; border-radius:12px; font-weight:700; cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg, var(--primary), var(--accent)); color:#0b0f1a}
+    .btn-ghost{background:transparent; border:1px solid rgba(255,255,255,.15); color:var(--text)}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow); padding:18px}
+    .preview{aspect-ratio: 16/10; border-radius:12px; background:linear-gradient(135deg, #0b1225, #101a38); display:grid; place-items:center; position:relative; overflow:hidden}
+    .glow{position:absolute; inset:auto -40% -40% auto; width:80%; height:80%; background:radial-gradient(circle at center, color-mix(in oklab, var(--primary), white 10%), transparent 60%); filter: blur(40px); opacity:.6}
+    .code{width:88%; max-width:560px; border-radius:10px; background: #0b1225; border:1px solid rgba(255,255,255,.08); padding:14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:13px; color:#dbeafe}
+    .tag{display:inline-block; font-size:12px; padding:4px 8px; border-radius:10px; background:rgba(110,231,255,.12); color:var(--primary); border:1px solid rgba(110,231,255,.25); margin-bottom:10px}
+
+    section{padding:56px 0}
+    .grid{display:grid; gap:18px}
+    .features{grid-template-columns: repeat(3, 1fr)}
+    .card{background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow)}
+    .card h3{margin:8px 0 6px}
+    .muted{color:var(--muted)}
+
+    .about{display:grid; grid-template-columns: 1fr 1fr; gap:24px}
+    .kpis{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px}
+    .kpi{background: #0d162e; border:1px solid rgba(255,255,255,.06); padding:16px; border-radius:12px; text-align:center}
+    .kpi b{font-size:22px}
+
+    form{display:grid; gap:10px}
+    input, textarea{background:#0b1225; border:1px solid rgba(255,255,255,.1); color:var(--text); border-radius:10px; padding:12px}
+    label{font-weight:600}
+    .ok{border-color: rgba(110,231,255,.45)}
+
+    footer{padding:26px 0 50px; color:var(--muted)}
+
+    /* Responsivo */
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr}
+      .about{grid-template-columns: 1fr}
+      .features{grid-template-columns: 1fr 1fr}
+    }
+    @media (max-width: 600px){
+      .features{grid-template-columns: 1fr}
+      .cta{flex-direction: column}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Ir para o início">
+        <span class="logo" aria-hidden="true">⚡</span>
+        <span>Meu Site</span>
+      </a>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="tag">Novo</span>
+        <h1 id="hero-title">Construa uma presença online elegante em minutos</h1>
+        <p>Este template em HTML puro vem com estilo moderno, responsivo e acessível. Edite os textos, troque as cores e publique onde quiser.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#recursos">Ver recursos</a>
+          <a class="btn btn-ghost" href="#contato">Falar comigo</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="preview" role="img" aria-label="Prévia visual de um layout de site">
+          <div class="glow" aria-hidden="true"></div>
+          <pre class="code"><code>&lt;!-- Exemplo de um botão --&gt;
+&lt;a class="btn btn-primary" href="#"&gt;Começar&lt;/a&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="recursos" aria-labelledby="features-title">
+      <h2 id="features-title">Recursos</h2>
+      <p class="muted">Tudo que você precisa para divulgar seu projeto sem complicação.</p>
+      <div class="grid features" role="list">
+        <article class="card" role="listitem">
+          <h3>🎯 Simples</h3>
+          <p>Código limpo em um único arquivo. Ideal para iniciantes e fácil de manter.</p>
+        </article>
+        <article class="card" role="listitem">
+          <h3>📱 Responsivo</h3>
+          <p>Funciona bem no celular, tablet e desktop com um design fluido.</p>
+        </article>
+        <article class="card" role="listitem">
+          <h3>⚡ Rápido</h3>
+          <p>Sem dependências pesadas. Carregamento leve e instantâneo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="sobre" aria-labelledby="about-title">
+      <h2 id="about-title">Sobre</h2>
+      <div class="about">
+        <div class="card">
+          <p>Este template foi criado para ser um ponto de partida. Você pode duplicar seções, trocar paleta de cores e adicionar suas imagens. Sem frameworks, apenas HTML, CSS e um toque de JavaScript.</p>
+          <div class="kpis" aria-label="Indicadores">
+            <div class="kpi"><b>~5KB</b><div class="muted">CSS embutido</div></div>
+            <div class="kpi"><b>100%</b><div class="muted">Responsivo</div></div>
+            <div class="kpi"><b>0 libs</b><div class="muted">Dependências</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Como personalizar</h3>
+          <ul>
+            <li>Altere cores em <code>:root</code> (variáveis CSS).</li>
+            <li>Troque textos e emojis nas seções.</li>
+            <li>Substitua a imagem do Open Graph por uma sua.</li>
+            <li>Remova a seção que não precisar e duplique as que quiser.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contato" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contato</h2>
+      <div class="grid" style="grid-template-columns:1.2fr .8fr">
+        <form id="contact-form" class="card" aria-describedby="contact-help">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" placeholder="Seu nome" required />
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" placeholder="voce@email.com" required />
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+          <button class="btn btn-primary" type="submit">Enviar</button>
+          <p id="contact-help" class="muted">Este formulário usa <code>mailto:</code> para abrir seu aplicativo de email.</p>
+        </form>
+        <aside class="card">
+          <h3>Perguntas rápidas</h3>
+          <details>
+            <summary>Posso usar este template comercialmente?</summary>
+            <p>Sim. É seu para editar e publicar onde quiser.</p>
+          </details>
+          <details>
+            <summary>Como publicar sem servidor?</summary>
+            <p>Abra o arquivo <code>index.html</code> no navegador ou envie para qualquer hospedagem estática.</p>
+          </details>
+          <details>
+            <summary>Posso adicionar páginas?</summary>
+            <p>Sim, crie outros arquivos HTML e linke no menu.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Meu Site. Feito com ❤ em HTML.
+    </div>
+  </footer>
+
+  <script>
+    // Ano automático no footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Formulário com mailto (evita backend)
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const nome = encodeURIComponent(document.getElementById('nome').value.trim());
+      const email = encodeURIComponent(document.getElementById('email').value.trim());
+      const msg = encodeURIComponent(document.getElementById('mensagem').value.trim());
+      const assunto = `Contato pelo site — ${decodeURIComponent(nome)}`;
+      const corpo = `Nome: ${decodeURIComponent(nome)}%0AEmail: ${decodeURIComponent(email)}%0A%0AMensagem:%0A${decodeURIComponent(msg)}`;
+      window.location.href = `mailto:seuemail@exemplo.com?subject=${encodeURIComponent(assunto)}&body=${corpo}`;
+    });
+
+    // Marcar campos como ok ao digitar
+    for (const el of document.querySelectorAll('input, textarea')){
+      el.addEventListener('input', ()=> el.classList.add('ok'))
+    }
+  </script>
+</body>
+</html>
